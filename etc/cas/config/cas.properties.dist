@@ -85,7 +85,7 @@ cas.authn.pac4j.oidc[1].azure.secret=<AZURE_OIDC_SECRET>
 cas.authn.pac4j.oidc[1].azure.client-name=MicrosoftActiveDirectory
 cas.authn.pac4j.oidc[1].azure.display-name=Microsoft Active Directory
 cas.authn.pac4j.oidc[1].azure.discovery-uri=<AZURE_OIDC_DISCOVERY_URI>
-cas.authn.pac4j.oidc[1].azure.scope=openid,profile,email
+cas.authn.pac4j.oidc[1].azure.scope=openid,profile,email,User.Read
 cas.authn.pac4j.oidc[1].azure.principal-attribute-id=sub
 cas.custom.properties.MicrosoftActiveDirectoryIcon=<MICROSOFT_ICON_URL>
 

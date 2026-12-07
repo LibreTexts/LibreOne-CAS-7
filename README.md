@@ -5,7 +5,7 @@ WAR Overlay Type: `cas-overlay`
 
 # Versions
 
-- CAS Server `7.3.2`
+- CAS Server `7.3.9`
 - JDK `21`
 
 # Build
