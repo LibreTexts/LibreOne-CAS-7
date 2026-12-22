@@ -89,7 +89,18 @@ cas.authn.pac4j.oidc[1].azure.scope=openid,profile,email,User.Read
 cas.authn.pac4j.oidc[1].azure.principal-attribute-id=sub
 cas.custom.properties.MicrosoftActiveDirectoryIcon=<MICROSOFT_ICON_URL>
 
+# External Login UI (LibreOne)
+# When set, /cas/login hands users to this URL (with service) instead of rendering the CAS form.
+# LibreOne returns them to /cas/login?service=<LibreOne cas-callback>&token=<JWE> (token secrets are read only
+# from that registered service's jwtSigningSecret/jwtEncryptionSecret), then on to /cas/login?service=<original>,
+# where the new SSO session issues the ticket. Interrupts must run AFTER_SSO for that last hop to be checked.
+# Leave blank to roll back to the CAS login form.
+# Example: https://one.libretexts.org/login
+cas.custom.properties.externalLoginUrl=
+
 # Authentication Interrupt Configuration
+cas.interrupt.core.trigger-mode=AFTER_SSO
+cas.interrupt.core.force-execution=true
 cas.interrupt.rest.url=<REST_INTERRUPT_URL>
 cas.interrupt.rest.basic-auth-username=<REST_INTERRUPT_USERNAME>
 cas.interrupt.rest.basic-auth-password=<REST_INTERRUPT_PASSWORD>
