@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: 'Semantic version to label the Docker image under'
+        description: 'Semantic version to tag the image with. Plain versions (1.2.0) also move :latest. Prereleases (1.2.0-rc.1) do not.'
         required: true
         type: string
 
@@ -89,12 +89,15 @@ jobs:
           AMD64_DIGEST: ${{ needs.build_amd64.outputs.digest }}
           ARM64_DIGEST: ${{ needs.build_arm64.outputs.digest }}
         run: |
+          # Prerelease versions (e.g. 1.2.0-rc.1) must not move :latest
+          LATEST=()
+          [[ "$VERSION" == *-* ]] || LATEST=(-t "$IMAGE:latest")
           # GHCR reads multi-arch package metadata from index annotations, not per-arch labels
           docker buildx imagetools create \
             --annotation "index:org.opencontainers.image.description=LibreTexts single sign-on server, built on Apereo CAS" \
             --annotation "index:org.opencontainers.image.source=https://github.com/LibreTexts/LibreOne-CAS-7" \
             --annotation "index:org.opencontainers.image.licenses=Apache-2.0" \
             -t "$IMAGE:$VERSION" \
-            -t "$IMAGE:latest" \
+            "${LATEST[@]}" \
             "$IMAGE@$AMD64_DIGEST" \
             "$IMAGE@$ARM64_DIGEST"
